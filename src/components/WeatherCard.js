@@ -14,7 +14,7 @@ const WeatherCard = ({ isTuesday, selectedDate }) => {
     if (!selectedDate) return;
 
     apiCallCountRef.current++;
-    console.log(`[WeatherCard] API Call #${apiCallCountRef.current} - Date: ${selectedDate}, isTuesday: ${isTuesday}`);
+    // console.log(`[WeatherCard] API Call #${apiCallCountRef.current} - Date: ${selectedDate}, isTuesday: ${isTuesday}`);
 
     setLoading(true);
 
@@ -49,7 +49,7 @@ const WeatherCard = ({ isTuesday, selectedDate }) => {
 
     if (isTuesday) {
       // GitHub Zen returns plain text
-      return `Zen: "${weatherData.slice(0, 30)}..."`;
+      return `Zen: "${typeof weatherData === 'string' ? weatherData.slice(0, 30) : 'Invalid data'}..."`;
     } else {
       // JSONPlaceholder returns a post object
       return `Post: "${weatherData.title?.slice(0, 20)}..."`;

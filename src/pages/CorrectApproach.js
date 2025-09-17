@@ -1,0 +1,91 @@
+import React, { useState } from 'react';
+import { useDateContext } from '../context/DateContext';
+import DateCardCorrect from '../components/DateCardCorrect';
+import { DiscountCard, RestaurantCard, GymCard, MovieCard, MeetingCard } from '../components/TuesdayComponents';
+
+const CorrectApproach = () => {
+  const { updateDate, selectedDate, isTuesday } = useDateContext();
+  const [isInfoExpanded, setIsInfoExpanded] = useState(true);
+
+  const handleDateChange = (e) => {
+    updateDate(e.target.value);
+  };
+
+  return (
+    <div className="min-h-screen bg-gray-50 p-8">
+      <div className="max-w-4xl mx-auto">
+        <h1 className="text-3xl font-bold text-gray-800 mb-6">
+          Setting derived state right when the original value changes
+        </h1>
+
+        <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-lg font-semibold text-blue-800">The Correct Approach</h2>
+            <button
+              onClick={() => setIsInfoExpanded(!isInfoExpanded)}
+              className="text-blue-600 hover:text-blue-800 transition-colors"
+            >
+              {isInfoExpanded ? (
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
+                </svg>
+              ) : (
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                </svg>
+              )}
+            </button>
+          </div>
+          {isInfoExpanded && (
+            <div className="mt-2">
+              <p className="text-gray-700">
+                In this example, we calculate the derived state (isTuesday) directly when the date changes
+                in the context provider. This approach:
+              </p>
+              <ul className="mt-2 space-y-1 text-gray-700 list-disc list-inside">
+                <li>Avoids unnecessary re-renders</li>
+                <li>Keeps the state consistent and synchronized</li>
+                <li>Eliminates the need for useEffect in child components</li>
+                <li>Makes the code more predictable and easier to debug</li>
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <div className="bg-white rounded-lg shadow-md p-6">
+          <label className="block mb-2 text-sm font-medium text-gray-700">
+            Select a date:
+          </label>
+          <input
+            type="date"
+            value={selectedDate}
+            onChange={handleDateChange}
+            className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+          />
+        </div>
+
+        <DateCardCorrect />
+
+        <div className="mt-8">
+          <h2 className="text-xl font-semibold text-gray-800 mb-4">Tuesday-Dependent Components</h2>
+          <div className="flex flex-wrap gap-4">
+            <DiscountCard isTuesday={isTuesday} />
+            <RestaurantCard isTuesday={isTuesday} />
+            <GymCard isTuesday={isTuesday} />
+            <MovieCard isTuesday={isTuesday} />
+            <MeetingCard isTuesday={isTuesday} />
+          </div>
+        </div>
+
+        <div className="mt-8 p-4 bg-gray-100 rounded-lg">
+          <p className="text-sm text-gray-600">
+            <strong>Note:</strong> Open the browser console to see the render logs. Notice how the component
+            only re-renders when the date actually changes.
+          </p>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default CorrectApproach;

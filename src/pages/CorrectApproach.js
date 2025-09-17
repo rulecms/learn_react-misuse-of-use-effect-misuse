@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useDateContext } from '../context/DateContext';
 import DateCardCorrect from '../components/DateCardCorrect';
 import { DiscountCard, RestaurantCard, GymCard, MovieCard, MeetingCard } from '../components/TuesdayComponents';
+import WeatherCard from '../components/WeatherCard';
 
 const CorrectApproach = () => {
   const { updateDate, selectedDate, isTuesday } = useDateContext();
@@ -74,6 +75,7 @@ const CorrectApproach = () => {
             <GymCard isTuesday={isTuesday} />
             <MovieCard isTuesday={isTuesday} />
             <MeetingCard isTuesday={isTuesday} />
+            <WeatherCard isTuesday={isTuesday} selectedDate={selectedDate} />
           </div>
         </div>
 

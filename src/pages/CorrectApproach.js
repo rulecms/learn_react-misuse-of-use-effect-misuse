@@ -3,10 +3,12 @@ import { useDateContext } from '../context/DateContext';
 import DateCardCorrect from '../components/DateCardCorrect';
 import { DiscountCard, RestaurantCard, GymCard, MovieCard, MeetingCard } from '../components/TuesdayComponents';
 import WeatherCard from '../components/WeatherCard';
+import ComputationCard from '../components/ComputationCard';
 
 const CorrectApproach = () => {
   const { updateDate, selectedDate, isTuesday } = useDateContext();
   const [isInfoExpanded, setIsInfoExpanded] = useState(true);
+  const [showComputationCard, setShowComputationCard] = useState(false);
 
   const handleDateChange = (e) => {
     updateDate(e.target.value);
@@ -63,6 +65,20 @@ const CorrectApproach = () => {
             onChange={handleDateChange}
             className="w-full px-4 py-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
           />
+
+          <div className="mt-4 pt-4 border-t border-gray-200">
+            <label className="flex items-center space-x-2">
+              <input
+                type="checkbox"
+                checked={showComputationCard}
+                onChange={(e) => setShowComputationCard(e.target.checked)}
+                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+              />
+              <span className="text-sm text-gray-700">
+                Show Heavy Computation Card ⚡ (blocks UI thread)
+              </span>
+            </label>
+          </div>
         </div>
 
         <DateCardCorrect />
@@ -70,6 +86,9 @@ const CorrectApproach = () => {
         <div className="mt-8">
           <h2 className="text-xl font-semibold text-gray-800 mb-4">Tuesday-Dependent Components</h2>
           <div className="flex flex-wrap gap-4">
+            {showComputationCard && (
+              <ComputationCard isTuesday={isTuesday} selectedDate={selectedDate} />
+            )}
             <DiscountCard isTuesday={isTuesday} />
             <RestaurantCard isTuesday={isTuesday} />
             <GymCard isTuesday={isTuesday} />

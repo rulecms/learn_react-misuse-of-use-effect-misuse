@@ -20,11 +20,17 @@ const WeatherCard = ({ isTuesday, selectedDate }) => {
 
     // Call different APIs based on Tuesday status
     const apiUrl = isTuesday
-      ? 'https://api.github.com/zen' // Tuesday: GitHub Zen API
-      : 'https://httpbin.org/uuid';   // Not Tuesday: UUID API
+      ? 'https://api.github.com/zen' // Tuesday: GitHub Zen API (returns plain text)
+      : 'https://jsonplaceholder.typicode.com/posts/1';   // Not Tuesday: JSON placeholder API
 
     fetch(apiUrl)
-      .then(response => response.json())
+      .then(response => {
+        if (isTuesday) {
+          return response.text(); // GitHub Zen returns plain text
+        } else {
+          return response.json(); // JSONPlaceholder returns JSON
+        }
+      })
       .then(data => {
         setWeatherData(data);
         setLoading(false);
@@ -42,9 +48,11 @@ const WeatherCard = ({ isTuesday, selectedDate }) => {
     if (weatherData.error) return 'Error loading data';
 
     if (isTuesday) {
-      return `Zen: "${weatherData}"`;
+      // GitHub Zen returns plain text
+      return `Zen: "${weatherData.slice(0, 30)}..."`;
     } else {
-      return `ID: ${weatherData.uuid?.slice(0, 8)}...`;
+      // JSONPlaceholder returns a post object
+      return `Post: "${weatherData.title?.slice(0, 20)}..."`;
     }
   };
 
@@ -52,7 +60,7 @@ const WeatherCard = ({ isTuesday, selectedDate }) => {
     <div className={`p-4 rounded-lg shadow-md ${isTuesday ? 'bg-green-100 border-green-400' : 'bg-red-100 border-red-400'} border-2 min-w-48`}>
       <h3 className="font-bold text-lg mb-2">🌐 API Data</h3>
       <p className="text-sm mb-2">
-        {isTuesday ? 'GitHub Zen API' : 'UUID Generator'}
+        {isTuesday ? 'GitHub Zen API' : 'JSONPlaceholder API'}
       </p>
       <p className="text-xs mb-3 font-mono bg-white p-2 rounded">
         {renderContent()}

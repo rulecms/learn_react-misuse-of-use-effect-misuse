@@ -4,11 +4,12 @@ import { DateProvider } from './context/DateContext';
 import { DateProviderSimple } from './context/DateContextSimple';
 import CorrectApproach from './pages/CorrectApproach';
 import IncorrectApproach from './pages/IncorrectApproach';
+import Footer from './components/Footer';
 
 function App() {
   return (
     <Router>
-      <div className="min-h-screen bg-gray-100">
+      <div className="min-h-screen bg-gray-100 flex flex-col">
         <nav className="bg-white shadow-lg">
           <div className="max-w-6xl mx-auto px-4">
             <div className="flex justify-between items-center py-4">
@@ -35,24 +36,28 @@ function App() {
           </div>
         </nav>
 
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <DateProvider>
-                <CorrectApproach />
-              </DateProvider>
-            }
-          />
-          <Route
-            path="/incorrect"
-            element={
-              <DateProviderSimple>
-                <IncorrectApproach />
-              </DateProviderSimple>
-            }
-          />
-        </Routes>
+        <div className="flex-grow">
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <DateProvider>
+                  <CorrectApproach />
+                </DateProvider>
+              }
+            />
+            <Route
+              path="/incorrect"
+              element={
+                <DateProviderSimple>
+                  <IncorrectApproach />
+                </DateProviderSimple>
+              }
+            />
+          </Routes>
+        </div>
+
+        <Footer />
       </div>
     </Router>
   );

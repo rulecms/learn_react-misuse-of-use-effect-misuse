@@ -56,7 +56,7 @@ Many React developers fall into the trap of using `useEffect` to compute values 
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/derived-state-demo.git
+   git clone https://github.com/rulecms/learn_react-misuse-of-use-effect-misuse.git
    cd derived-state-demo
    ```
 
@@ -263,8 +263,8 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📬 Get In Touch
 
-- Found a bug? [Open an issue](https://github.com/yourusername/derived-state-demo/issues)
-- Have a question? Start a [discussion](https://github.com/yourusername/derived-state-demo/discussions)
+- Found a bug? [Open an issue](https://github.com/rulecms/learn_react-misuse-of-use-effect-misuse/issues)
+- Have a question? Start a [discussion](https://github.com/rulecms/learn_react-misuse-of-use-effect-misuse/discussions)
 - Want to contribute? Check our [contribution guidelines](CONTRIBUTING.md)
 
 ---
@@ -275,4 +275,4 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ---
 
-Made with ❤️ for the React community | [Star this repo](https://github.com/yourusername/derived-state-demo) if it helped you!
+Made with ❤️ for the React community by [RuleCMS Team](https://rulecms.com) | [Star this repo](https://github.com/rulecms/learn_react-misuse-of-use-effect-misuse) if it helped you!

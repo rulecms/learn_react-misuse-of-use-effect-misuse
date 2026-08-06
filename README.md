@@ -1,5 +1,10 @@
 # React Derived State Demo 🚀
 
+
+## RuleCMS Engineering Blog
+
+Read the companion article on the RuleCMS site: **[Stop Syncing Derived State With useEffect](https://rulecms.com/engineering/react-derived-state)**.
+
 > **A hands-on tutorial demonstrating why calculating derived state directly is superior to using `useEffect`**
 
 [![React](https://img.shields.io/badge/React-19.1.1-blue.svg)](https://reactjs.org/)
